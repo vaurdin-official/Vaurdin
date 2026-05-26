@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-default: #080c14;
+  --color-bg-alt: #0d1422;
+  --color-bg-deep: #111827;
+  
+  --color-surface-default: #141d2e;
+  --color-surface-hover: #1a2540;
+  
+  --color-border: rgba(255, 255, 255, 0.07);
+  
+  --color-accent-primary: #4f6ef7;
+  --color-accent-secondary: #8b5cf6;
+  
+  --color-text-primary: #e8eaf6;
+  --color-text-muted: #8892a4;
+  
+  --radius-base: 14px;
+  --radius-lg: 22px;
+  
+  --shadow-default: 0 8px 40px rgba(0,0,0,.45);
+  --shadow-glow: 0 0 40px rgba(79,110,247,.25);
+
+  --font-head: 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Custom Gradients as Utilities */
+@utility bg-grad-primary {
+  background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+}
+@utility bg-grad-soft {
+  background: linear-gradient(135deg, rgba(79,110,247,.15), rgba(139,92,246,.15));
+}
+@utility text-grad-primary {
+  background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html { 
+    scroll-behavior: smooth; 
+  }
+  
+  body {
+    background: var(--color-bg-default);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4 { 
+    font-family: var(--font-head); 
+    line-height: 1.2; 
+    letter-spacing: -.03em; 
+  }
+  
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; }
+  h2 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); font-weight: 700; }
+  h3 { font-size: 1.2rem; font-weight: 700; }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float { 
+  0%, 100% { transform: translateY(0) }
+  50% { transform: translateY(-8px) } 
+}
+
+@keyframes pulse-custom {
+  0%, 100% { opacity: 1 }
+  50% { opacity: 0.3 }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-custom {
+  animation: pulse-custom 1.5s infinite;
+}
+
+/* ── SCROLLBAR ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-default); }
+::-webkit-scrollbar-thumb { background: var(--color-accent-primary); border-radius: 3px; }
