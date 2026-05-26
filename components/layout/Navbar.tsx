@@ -74,12 +74,6 @@ export function Navbar() {
             );
           })}
           <Link
-            href="/admin"
-            className="px-4 py-2 rounded-lg text-[0.92rem] font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-default)] transition-all duration-250"
-          >
-            Admin
-          </Link>
-          <Link
             href="/contact"
             className="ml-2 px-[22px] py-[9px] bg-grad-primary text-white rounded-[10px] font-semibold transition-all duration-250 hover:opacity-90 hover:-translate-y-[1px]"
           >
@@ -126,16 +120,6 @@ export function Navbar() {
           )}
         >
           Contact
-        </Link>
-        <Link
-          href="/admin"
-          onClick={() => setIsMobileOpen(false)}
-          className={cn(
-            "font-head text-[1.6rem] font-bold transition-all duration-250",
-            pathname === "/admin" ? "text-[var(--color-text-primary)]" : "text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
-          )}
-        >
-          Admin
         </Link>
       </div>
     </>

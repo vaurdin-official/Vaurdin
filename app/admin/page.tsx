@@ -23,11 +23,6 @@ export default function AdminDashboard() {
   const [message, setMessage] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Fetch all blogs on component mount
-  useEffect(() => {
-    fetchBlogs();
-  }, []);
-
   const fetchBlogs = async () => {
     setIsLoadingBlogs(true);
     try {
@@ -42,6 +37,14 @@ export default function AdminDashboard() {
       setIsLoadingBlogs(false);
     }
   };
+
+  // Fetch all blogs on component mount
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchBlogs();
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

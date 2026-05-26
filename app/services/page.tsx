@@ -25,6 +25,59 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
+  const faqData = [
+    {
+      question: "What types of websites does Vaurdin build?",
+      answer:
+        "Vaurdin builds business websites, portfolios, landing pages, SaaS platforms, e-commerce websites, admin dashboards, and custom web applications tailored to your business goals.",
+    },
+    {
+      question: "How much does website development cost in India?",
+      answer:
+        "Website pricing depends on features, design complexity, integrations, and timeline. A business website generally costs less than a custom web application or SaaS platform. Contact Vaurdin for a tailored estimate based on your requirements.",
+    },
+    {
+      question: "How long does it take to build a website?",
+      answer:
+        "Most business websites take between 2–6 weeks depending on the number of pages, features, and revisions. Larger custom platforms and mobile apps can take longer.",
+    },
+    {
+      question: "Does Vaurdin create mobile apps for Android and iOS?",
+      answer:
+        "Yes. Vaurdin develops cross-platform mobile applications for Android and iOS using modern frameworks, helping businesses launch faster with a single codebase.",
+    },
+    {
+      question: "Can Vaurdin redesign my existing website?",
+      answer:
+        "Absolutely. If your current website looks outdated, loads slowly, or is not converting visitors into customers, Vaurdin can redesign it with a modern UI, better performance, and improved user experience.",
+    },
+    {
+      question: "Will my website be SEO-friendly?",
+      answer:
+        "Yes. Every website we build follows SEO best practices including fast loading speed, mobile responsiveness, proper metadata, structured content, optimized images, and technical SEO fundamentals.",
+    },
+    {
+      question: "Which technologies does Vaurdin use?",
+      answer:
+        "We work with modern technologies such as React.js, Next.js, Node.js, MongoDB, Firebase, WordPress, and React Native to build scalable digital products.",
+    },
+    {
+      question: "Do you provide website maintenance after launch?",
+      answer:
+        "Yes. We provide post-launch support including bug fixes, updates, performance improvements, content changes, and ongoing maintenance based on project needs.",
+    },
+    {
+      question: "Can Vaurdin build custom business software?",
+      answer:
+        "Yes. Beyond websites, Vaurdin develops custom digital solutions including booking systems, dashboards, CRM tools, business automation systems, and custom web applications.",
+    },
+    {
+      question: "How do I start a project with Vaurdin?",
+      answer:
+        "Simply contact us with your idea or business requirement. We will discuss your goals, suggest the best technical approach, timeline, and provide a project estimate.",
+    },
+  ];
+
   const servicesData = [
     {
       icon: <Globe size={36} strokeWidth={1.5} />,
@@ -40,7 +93,7 @@ export default function ServicesPage() {
         "E-commerce with Stripe / Shopify",
         "Core Web Vitals & performance-first code",
       ],
-      priceHint: "Starting from $2,500",
+      priceHint: "Starting from $250",
       reverse: false,
     },
     {
@@ -57,7 +110,7 @@ export default function ServicesPage() {
         "App Store and Play Store submission",
         "Post-launch analytics integration",
       ],
-      priceHint: "Starting from $5,000",
+      priceHint: "Starting from $500",
       reverse: true,
     },
     {
@@ -74,7 +127,7 @@ export default function ServicesPage() {
         "Figma source files delivered",
         "Usability testing and iteration",
       ],
-      priceHint: "Starting from $1,500",
+      priceHint: "Starting from $150",
       reverse: false,
     },
     {
@@ -91,7 +144,7 @@ export default function ServicesPage() {
         "Dedicated Slack channel support",
         "4-hour response SLA on critical issues",
       ],
-      priceHint: "Plans from $299/month",
+      priceHint: "Plans from $20/month",
       reverse: true,
     },
   ];
@@ -102,61 +155,7 @@ export default function ServicesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            faqSchema([
-              {
-                question: "What types of websites does Vaurdin build?",
-                answer:
-                  "Vaurdin builds business websites, portfolios, landing pages, SaaS platforms, e-commerce websites, admin dashboards, and custom web applications tailored to your business goals.",
-              },
-              {
-                question: "How much does website development cost in India?",
-                answer:
-                  "Website pricing depends on features, design complexity, integrations, and timeline. A business website generally costs less than a custom web application or SaaS platform. Contact Vaurdin for a tailored estimate based on your requirements.",
-              },
-              {
-                question: "How long does it take to build a website?",
-                answer:
-                  "Most business websites take between 2–6 weeks depending on the number of pages, features, and revisions. Larger custom platforms and mobile apps can take longer.",
-              },
-              {
-                question:
-                  "Does Vaurdin create mobile apps for Android and iOS?",
-                answer:
-                  "Yes. Vaurdin develops cross-platform mobile applications for Android and iOS using modern frameworks, helping businesses launch faster with a single codebase.",
-              },
-              {
-                question: "Can Vaurdin redesign my existing website?",
-                answer:
-                  "Absolutely. If your current website looks outdated, loads slowly, or is not converting visitors into customers, Vaurdin can redesign it with a modern UI, better performance, and improved user experience.",
-              },
-              {
-                question: "Will my website be SEO-friendly?",
-                answer:
-                  "Yes. Every website we build follows SEO best practices including fast loading speed, mobile responsiveness, proper metadata, structured content, optimized images, and technical SEO fundamentals.",
-              },
-              {
-                question: "Which technologies does Vaurdin use?",
-                answer:
-                  "We work with modern technologies such as React.js, Next.js, Node.js, MongoDB, Firebase, WordPress, and React Native to build scalable digital products.",
-              },
-              {
-                question: "Do you provide website maintenance after launch?",
-                answer:
-                  "Yes. We provide post-launch support including bug fixes, updates, performance improvements, content changes, and ongoing maintenance based on project needs.",
-              },
-              {
-                question: "Can Vaurdin build custom business software?",
-                answer:
-                  "Yes. Beyond websites, Vaurdin develops custom digital solutions including booking systems, dashboards, CRM tools, business automation systems, and custom web applications.",
-              },
-              {
-                question: "How do I start a project with Vaurdin?",
-                answer:
-                  "Simply contact us with your idea or business requirement. We will discuss your goals, suggest the best technical approach, timeline, and provide a project estimate.",
-              },
-            ]),
-          ),
+          __html: JSON.stringify(faqSchema(faqData)),
         }}
       />
 
@@ -195,127 +194,19 @@ export default function ServicesPage() {
           </div>
 
           <div className="space-y-4 max-w-[760px] mx-auto">
-            <details className="border border-[var(--color-border)] rounded-lg p-5 cursor-pointer group hover:border-[rgba(79,110,247,0.4)] transition-colors">
-              <summary className="font-semibold text-[1.05rem] select-none flex justify-between items-center">
-                <span>What is web development?</span>
-                <span className="transition-transform group-open:rotate-180">
-                  ▼
-                </span>
-              </summary>
-              <p className="mt-4 text-[var(--color-text-muted)] leading-relaxed">
-                Web development is the process of creating websites and web
-                applications using programming languages, frameworks, and design
-                principles. At Vaurdin, we specialize in custom web development
-                using React, Next.js, and other modern technologies to build
-                fast, SEO-optimized, and scalable websites.
-              </p>
-            </details>
-
-            <details className="border border-[var(--color-border)] rounded-lg p-5 cursor-pointer group hover:border-[rgba(79,110,247,0.4)] transition-colors">
-              <summary className="font-semibold text-[1.05rem] select-none flex justify-between items-center">
-                <span>How long does a website development project take?</span>
-                <span className="transition-transform group-open:rotate-180">
-                  ▼
-                </span>
-              </summary>
-              <p className="mt-4 text-[var(--color-text-muted)] leading-relaxed">
-                Project timelines vary based on complexity and scope. A typical
-                website project takes 4-12 weeks, while more complex
-                applications may take longer. We follow an agile approach and
-                provide regular updates throughout the development process.
-              </p>
-            </details>
-
-            <details className="border border-[var(--color-border)] rounded-lg p-5 cursor-pointer group hover:border-[rgba(79,110,247,0.4)] transition-colors">
-              <summary className="font-semibold text-[1.05rem] select-none flex justify-between items-center">
-                <span>
-                  What is the difference between web and mobile app development?
-                </span>
-                <span className="transition-transform group-open:rotate-180">
-                  ▼
-                </span>
-              </summary>
-              <p className="mt-4 text-[var(--color-text-muted)] leading-relaxed">
-                Web development creates websites that run in browsers, while
-                mobile app development creates applications for iOS and Android
-                devices. We specialize in both, and can build native apps or
-                cross-platform solutions using Flutter and React Native.
-              </p>
-            </details>
-
-            <details className="border border-[var(--color-border)] rounded-lg p-5 cursor-pointer group hover:border-[rgba(79,110,247,0.4)] transition-colors">
-              <summary className="font-semibold text-[1.05rem] select-none flex justify-between items-center">
-                <span>Do you provide UI/UX design services?</span>
-                <span className="transition-transform group-open:rotate-180">
-                  ▼
-                </span>
-              </summary>
-              <p className="mt-4 text-[var(--color-text-muted)] leading-relaxed">
-                Yes! We offer comprehensive UI/UX design services including user
-                research, wireframing, prototyping, design systems, and
-                usability testing. Our designs are user-centered, accessible,
-                and built to convert.
-              </p>
-            </details>
-
-            <details className="border border-[var(--color-border)] rounded-lg p-5 cursor-pointer group hover:border-[rgba(79,110,247,0.4)] transition-colors">
-              <summary className="font-semibold text-[1.05rem] select-none flex justify-between items-center">
-                <span>What happens after the website is launched?</span>
-                <span className="transition-transform group-open:rotate-180">
-                  ▼
-                </span>
-              </summary>
-              <p className="mt-4 text-[var(--color-text-muted)] leading-relaxed">
-                We offer ongoing support and maintenance plans starting at
-                $299/month. This includes 24/7 monitoring, security updates,
-                performance optimization, feature additions, and dedicated
-                support through Slack.
-              </p>
-            </details>
-
-            <details className="border border-[var(--color-border)] rounded-lg p-5 cursor-pointer group hover:border-[rgba(79,110,247,0.4)] transition-colors">
-              <summary className="font-semibold text-[1.05rem] select-none flex justify-between items-center">
-                <span>How much does a website cost?</span>
-                <span className="transition-transform group-open:rotate-180">
-                  ▼
-                </span>
-              </summary>
-              <p className="mt-4 text-[var(--color-text-muted)] leading-relaxed">
-                Website development costs depend on complexity, features, and
-                timeline. Our projects typically start from $2,500 for simple
-                websites and can go higher for complex applications. We provide
-                custom quotes based on your specific requirements.
-              </p>
-            </details>
-
-            <details className="border border-[var(--color-border)] rounded-lg p-5 cursor-pointer group hover:border-[rgba(79,110,247,0.4)] transition-colors">
-              <summary className="font-semibold text-[1.05rem] select-none flex justify-between items-center">
-                <span>Do you do SEO optimization?</span>
-                <span className="transition-transform group-open:rotate-180">
-                  ▼
-                </span>
-              </summary>
-              <p className="mt-4 text-[var(--color-text-muted)] leading-relaxed">
-                Yes! SEO optimization is built into our web development process
-                from day one. We implement proper heading structure, meta tags,
-                structured data, fast page speeds, mobile responsiveness, and
-                technical SEO best practices.
-              </p>
-            </details>
-
-            <details className="border border-[var(--color-border)] rounded-lg p-5 cursor-pointer group hover:border-[rgba(79,110,247,0.4)] transition-colors">
-              <summary className="font-semibold text-[1.05rem] select-none flex justify-between items-center">
-                <span>How can I get started with Vaurdin?</span>
-                <span className="transition-transform group-open:rotate-180">
-                  ▼
-                </span>
-              </summary>
-              <p className="mt-4 text-[var(--color-text-muted)] leading-relaxed">
-                Simply book a free 30-minute discovery call on our website. We
-                will discuss your project requirements, goals, timeline, and
-                budget, then provide you with a customized proposal.
-              </p>
-            </details>
+            {faqData.map((faq, index) => (
+              <details key={index} className="border border-[var(--color-border)] rounded-lg p-5 cursor-pointer group hover:border-[rgba(79,110,247,0.4)] transition-colors">
+                <summary className="font-semibold text-[1.05rem] select-none flex justify-between items-center">
+                  <span>{faq.question}</span>
+                  <span className="transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
+                </summary>
+                <p className="mt-4 text-[var(--color-text-muted)] leading-relaxed">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

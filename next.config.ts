@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
+import path from "path";
 
 const nextConfig: NextConfig = {
+  // Specify the correct output file tracing root to avoid workspace confusion in dev/local environments
+  ...(process.env.VERCEL ? {} : { outputFileTracingRoot: path.join(__dirname, "../..") }),
+  
   images: {
     remotePatterns: [
       {

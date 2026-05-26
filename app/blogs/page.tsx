@@ -41,13 +41,8 @@ export default function BlogsPage() {
       <section className="pt-32 pb-16 md:pt-48 md:pb-24 px-5 md:px-[clamp(20px,5vw,60px)]">
         <div className="max-w-[1160px] mx-auto">
           <FadeIn>
-            <div className="text-center mb-4">
-              <span className="inline-block px-3 py-1 rounded-full text-[0.75rem] font-medium bg-[var(--color-accent-primary)]/10 text-[var(--color-accent-primary)] mb-4">
-                INSIGHTS & UPDATES
-              </span>
-            </div>
-            <h1 className="text-5xl md:text-6xl font-black text-grad-primary mb-6 tracking-[-0.02em]">
-              Latest Blog Posts
+            <h1 className="text-[2.5rem] md:text-[3.5rem] font-bold mb-6">
+              Our <span className="text-grad-primary">Blogs</span>
             </h1>
             <p className="text-[1.05rem] text-[var(--color-text-muted)] max-w-[600px] mx-auto leading-relaxed">
               Discover insights, tips, and updates about web development, design, and digital solutions.

@@ -110,22 +110,25 @@ export async function POST(request: NextRequest) {
       message,
     };
 
-    // Send email to admin
-    await transporter.sendMail({
-      from: process.env.GMAIL_USER,
-      to: process.env.ADMIN_EMAIL || "vaurdin@gmail.com",
-      subject: `New Contact Form Submission from ${firstName} ${lastName}`,
-      html: adminEmailTemplate(data),
-      replyTo: email,
-    });
-
-    // Send confirmation email to user
-    await transporter.sendMail({
-      from: process.env.GMAIL_USER,
-      to: email,
-      subject: "Thank You for Contacting Vaurdin!",
-      html: userEmailTemplate(firstName),
-    });
+    // Send both emails concurrently
+    await Promise.all([
+      // Send email to admin
+      transporter.sendMail({
+        from: `"Vaurdin" <${process.env.GMAIL_USER}>`,
+        to: process.env.ADMIN_EMAIL || "vaurdin@gmail.com",
+        subject: `New Contact Form Submission from ${firstName} ${lastName}`,
+        html: adminEmailTemplate(data),
+        replyTo: email,
+      }),
+      
+      // Send confirmation email to user
+      transporter.sendMail({
+        from: `"Vaurdin" <${process.env.GMAIL_USER}>`,
+        to: email,
+        subject: "Thank You for Contacting Vaurdin!",
+        html: userEmailTemplate(firstName),
+      })
+    ]);
 
     return NextResponse.json(
       { success: true, message: "Email sent successfully" },
@@ -134,7 +137,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("Error sending email:", error);
     return NextResponse.json(
-      { error: "Failed to send email. Please try again later." },
+      { error: "Failed to send email. Please try again later.", details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
     );
   }

@@ -12,8 +12,10 @@ export function ContactForm() {
     setStatus("submitting");
     setErrorMessage("");
 
+    const form = e.currentTarget;
+
     try {
-      const formData = new FormData(e.currentTarget);
+      const formData = new FormData(form);
       
       const data = {
         firstName: formData.get("firstName") as string,
@@ -24,13 +26,19 @@ export function ContactForm() {
         message: formData.get("message") as string,
       };
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(data),
+        signal: controller.signal,
       });
+
+      clearTimeout(timeoutId);
 
       if (!response.ok) {
         const errorData = await response.json();
@@ -38,10 +46,14 @@ export function ContactForm() {
       }
 
       setStatus("success");
-      (e.currentTarget as HTMLFormElement).reset();
+      form.reset();
     } catch (error) {
       setStatus("error");
-      setErrorMessage(error instanceof Error ? error.message : "Failed to send message. Please try again.");
+      if (error instanceof Error && error.name === "AbortError") {
+        setErrorMessage("Request timed out. Please try again or contact us directly.");
+      } else {
+        setErrorMessage(error instanceof Error ? error.message : "Failed to send message. Please try again.");
+      }
     }
   };
 

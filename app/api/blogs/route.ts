@@ -5,6 +5,15 @@ import path from 'path';
 const dataDir = path.join(process.cwd(), 'public', 'blogs-data');
 const blogsFile = path.join(dataDir, 'blogs.json');
 
+interface BlogData {
+  id: string;
+  title: string;
+  content: string;
+  imageUrl: string;
+  slug: string;
+  createdAt: string;
+}
+
 // Ensure data directory exists
 async function ensureDataDir() {
   try {
@@ -34,10 +43,10 @@ export async function GET() {
   try {
     await ensureDataDir();
     const data = await fs.readFile(blogsFile, 'utf-8');
-    const blogs = JSON.parse(data);
+    const blogs: BlogData[] = JSON.parse(data);
     // Sort by newest first
     blogs.sort(
-      (a: any, b: any) =>
+      (a: BlogData, b: BlogData) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
     return NextResponse.json(blogs);
@@ -102,9 +111,9 @@ export async function DELETE(request: NextRequest) {
 
     await ensureDataDir();
     const data = await fs.readFile(blogsFile, 'utf-8');
-    let blogs = JSON.parse(data);
+    let blogs: BlogData[] = JSON.parse(data);
 
-    blogs = blogs.filter((blog: any) => blog.id !== id);
+    blogs = blogs.filter((blog: BlogData) => blog.id !== id);
     await fs.writeFile(blogsFile, JSON.stringify(blogs, null, 2));
 
     return NextResponse.json({ success: true });

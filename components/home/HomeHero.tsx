@@ -48,15 +48,15 @@ export function HomeHero() {
 
             <FadeIn delay={500} className="flex gap-8 mt-14">
               <div>
-                <div className="font-head text-[2rem] font-extrabold text-grad-primary">150+</div>
+                <div className="font-head text-[2rem] font-extrabold text-grad-primary">50+</div>
                 <div className="text-[0.82rem] text-[var(--color-text-muted)] mt-0.5">Projects Delivered</div>
               </div>
               <div>
-                <div className="font-head text-[2rem] font-extrabold text-grad-primary">98%</div>
+                <div className="font-head text-[2rem] font-extrabold text-grad-primary">99%</div>
                 <div className="text-[0.82rem] text-[var(--color-text-muted)] mt-0.5">Client Satisfaction</div>
               </div>
               <div>
-                <div className="font-head text-[2rem] font-extrabold text-grad-primary">6yr</div>
+                <div className="font-head text-[2rem] font-extrabold text-grad-primary">3 yrs</div>
                 <div className="text-[0.82rem] text-[var(--color-text-muted)] mt-0.5">Experience</div>
               </div>
             </FadeIn>

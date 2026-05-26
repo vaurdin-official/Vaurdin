@@ -34,7 +34,7 @@ export const localBusinessSchema = {
   image: 'https://vaurdin.in/logo-transparent.svg',
   description: 'Digital Agency offering web development, mobile app development, and UI/UX design services',
   url: 'https://vaurdin.in',
-  telephone: '[Your Phone Number]',
+  telephone: '+91 8796091105',
   email: 'contact@vaurdin.in',
   priceRange: '₹₹',
   areaServed: 'IN',
