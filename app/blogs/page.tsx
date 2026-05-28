@@ -38,13 +38,13 @@ export default function BlogsPage() {
   return (
     <main className="min-h-screen bg-[var(--color-bg)]">
       {/* Hero Section */}
-      <section className="pt-32 pb-16 md:pt-48 md:pb-24 px-5 md:px-[clamp(20px,5vw,60px)]">
-        <div className="max-w-[1160px] mx-auto">
+      <section className="pt-24 pb-8 md:pt-32 md:pb-12 px-5 md:px-[clamp(20px,5vw,60px)]">
+        <div className="max-w-[1160px] mx-auto text-center">
           <FadeIn>
-            <h1 className="text-[2.5rem] md:text-[3.5rem] font-bold mb-6">
+            <h1 className="text-[2rem] md:text-[2.5rem] font-bold mb-4">
               Our <span className="text-grad-primary">Blogs</span>
             </h1>
-            <p className="text-[1.05rem] text-[var(--color-text-muted)] max-w-[600px] mx-auto leading-relaxed">
+            <p className="text-[1rem] text-[var(--color-text-muted)] max-w-[600px] mx-auto leading-relaxed">
               Discover insights, tips, and updates about web development, design, and digital solutions.
             </p>
           </FadeIn>
@@ -52,7 +52,7 @@ export default function BlogsPage() {
       </section>
 
       {/* Blogs Grid */}
-      <section className="pb-24 px-5 md:px-[clamp(20px,5vw,60px)]">
+      <section className="pb-16 px-5 md:px-[clamp(20px,5vw,60px)]">
         <div className="max-w-[1160px] mx-auto">
           {isLoading ? (
             <div className="text-center py-16">Loading blogs...</div>

@@ -14,6 +14,12 @@ const nextConfig: NextConfig = {
     ],
     // Optimize images for better Core Web Vitals
     formats: ["image/avif", "image/webp"],
+    // Allow ALL local images served from public/
+    localPatterns: [
+      {
+        pathname: "/**",
+      },
+    ],
   },
   
   // Enable compression

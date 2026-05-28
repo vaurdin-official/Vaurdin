@@ -23,6 +23,11 @@ export default function AdminDashboard() {
   const [message, setMessage] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [loginUsername, setLoginUsername] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [loginError, setLoginError] = useState('');
+
   const fetchBlogs = async () => {
     setIsLoadingBlogs(true);
     try {
@@ -38,13 +43,100 @@ export default function AdminDashboard() {
     }
   };
 
-  // Fetch all blogs on component mount
+  // Fetch all blogs on component mount, and check auth
   useEffect(() => {
+    const token = localStorage.getItem('adminToken');
+    if (token) {
+      setIsAuthenticated(true);
+    }
+
     const timer = setTimeout(() => {
       fetchBlogs();
     }, 0);
     return () => clearTimeout(timer);
   }, []);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoginError('');
+    
+    try {
+      const response = await fetch('/api/admin/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: loginUsername, password: loginPassword })
+      });
+      
+      const data = await response.json();
+      
+      if (response.ok && data.success) {
+        localStorage.setItem('adminToken', data.token);
+        setIsAuthenticated(true);
+      } else {
+        setLoginError(data.message || 'Invalid credentials');
+      }
+    } catch (error) {
+      setLoginError('Server error. Please try again.');
+    }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('adminToken');
+    setIsAuthenticated(false);
+    setLoginUsername('');
+    setLoginPassword('');
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <main className="min-h-screen bg-[var(--color-bg)] pt-32 px-5 flex items-center justify-center">
+        <div className="w-full max-w-md bg-[var(--color-surface-default)] border border-[var(--color-border)] rounded-xl p-8 shadow-lg">
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-bold text-grad-primary mb-2">Admin Login</h1>
+            <p className="text-[var(--color-text-muted)] text-sm">Sign in to manage your blog</p>
+          </div>
+          
+          {loginError && (
+            <div className="mb-6 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-500 text-sm text-center">
+              {loginError}
+            </div>
+          )}
+          
+          <form onSubmit={handleLogin} className="space-y-5">
+            <div>
+              <label className="block text-sm font-medium mb-2">Admin ID</label>
+              <input
+                type="text"
+                value={loginUsername}
+                onChange={(e) => setLoginUsername(e.target.value)}
+                placeholder="Enter admin ID"
+                required
+                className="w-full px-4 py-3 rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] text-[var(--color-text-primary)] focus:border-[var(--color-accent-primary)] focus:outline-none transition-colors"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Password</label>
+              <input
+                type="password"
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                placeholder="Enter password"
+                required
+                className="w-full px-4 py-3 rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] text-[var(--color-text-primary)] focus:border-[var(--color-accent-primary)] focus:outline-none transition-colors"
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full px-6 py-3 mt-4 bg-gradient-to-r from-[var(--color-accent-primary)] to-[var(--color-accent-secondary)] text-white font-semibold rounded-lg hover:shadow-lg transition-all"
+            >
+              Sign In
+            </button>
+          </form>
+        </div>
+      </main>
+    );
+  }
+
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -154,9 +246,17 @@ export default function AdminDashboard() {
       <div className="max-w-[1160px] mx-auto px-5 md:px-[clamp(20px,5vw,60px)] py-12">
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-4xl font-bold text-grad-primary">Blog Admin Dashboard</h1>
-          <Link href="/blogs" className="text-[var(--color-accent-primary)] hover:underline">
-            View All Blogs →
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link href="/blogs" className="text-[var(--color-accent-primary)] hover:underline">
+              View All Blogs →
+            </Link>
+            <button
+              onClick={handleLogout}
+              className="text-sm px-4 py-2 rounded-lg border border-[var(--color-border)] hover:bg-[var(--color-surface-hover)] transition-colors"
+            >
+              Logout
+            </button>
+          </div>
         </div>
 
         {/* Status Message */}
