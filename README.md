@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
@@ -35,3 +36,26 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 "# Vaurdin_Project" 
+=======
+# Vaurdin
+
+Building AI powered software, automation systems, mobile applications, and digital experiences for modern businesses.
+
+## What We Build
+
+ AI Software & Intelligent Systems  
+ Automation Solutions  
+ Mobile Apps  
+ Custom Software Development  
+ UI / UX Design  
+ Web Applications  
+ Cloud Solutions  
+
+## Mission
+
+Helping businesses automate, scale, and innovate through technology.
+
+---
+
+Innovate • Automate • Build • Scale
+>>>>>>> f8562f8d342c1e95575d8c1e9ca1abc9fbdc8e9c
